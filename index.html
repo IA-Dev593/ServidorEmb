@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Control del Servidor</title>
+<style>
+  body {font-family:Arial, sans-serif; background: #0d1117; color: #e6edf3; margin:0;}
+  header{background: #161b22; padding:15px; text-align:center; font-size:1.4em; font-weight:bold; border-bottom: 2px solid #30363d;}
+  .container {display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr));gap:15px; padding:20px;}
+  .card {background: #161b22; border:1px solid #30363d; border-radius:10px; padding:20px; box-shadow:0 0 10px #00000066;}
+  .card h3 {border-bottom:1px solid #30363d; padding-bottom:10px; margin-bottom:10px;}
+  .info { font-size:0.9em; line-height:1.6; }
+  .status-btn { padding:8px 12px; margin:5px; border:none; border-radius:8px; cursor:pointer;color: white; font-weight:bold; }
+  .running { background: #238636; }
+  .stopped { background: #da3633; }
+  .backup { background: #8957e5; }
+  .loading { animation: blink 1.2s infinite; }
+  @keyframes blink {50% {opacity:0.3;}}
+  footer { background: #161b22; color: #8b949e; text-align:center; padding:10px; border-top:solid #30363d; }
+</style>
+<script>
+  function toggleEstado(id) {
+    const btn = document.getElementById(id);
+      if (btn.classList.contains('running')) {
+        btn.classList.remove('running');
+        btn.classList.add('stopped');
+        btn.textContent = 'Detenido';
+      } else {
+        btn.classList.remove('stopped');
+        btn.classList.add('running');
+        btn.textContent = 'Activo';
+      }     
+    }
+  </script>
+</head>
+<body>
+<header>PANEL DE CONTROL DEL SERVIDOR EMBEBIDO</header>
+<div class="container">
+<div class="card">
+  <h3>Informacion General</h3>
+    <div class="info">
+        <p><strong>Tip de servidor:</strong> Rack tipo</p>
+        <p><strong>Modelo:</strong> Dell PowerEdge R740</p>
+        <p><strong>Procesador:</strong> Intel Xeon Gold 6248R (3.0GHz, 24 cores)</p>
+        <p><strong>RAN Asignada:</strong> 128 GB DDR4</p>
+        <p><strong>Espacio Total:</strong> 8 TB SSD</p>
+        <p><strong>Espacio Disponible:</strong> 3.2 TB</p>
+    </div>
+</div>  
+
+<div class="card">
+    <h3>Servicios en Ejecución</h3>
+    <div class="info">
+        <p>Servidor Web Apache <button id="srv1" class="status-btn running" onclick="toggleEstado('srv1')">Activo</button></p>
+        <p>Base de Datos MySQL <button id="srv2" class="status-btn running" onclick="toggleEstado('srv2')">Activo</button></p>
+        <p>Servidor FTP <button id="srv3" class="status-btn stopped" onclick="toggleEstado('srv3')">Detenido</button></p>
+        <p>Servidor DNS <button id="srv4" class="status-btn running" onclick="toggleEstado('srv4')">Cargando...</button></p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Servicios de Alojamiento</h3>
+    <div class="info">
+        <p>Web Principal: <b>https://intranet.local</b></p>
+        <p>Servidor de Respaldo: <b>/backup.local</b></p>
+        <p>Servicios en la nube: AWS, Azure</p>
+        <p>Dominio Extremo: <b>empresa.com</b></p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Servicio de Respaldo</h3>
+    <div class="info">
+        <p>Backup Diario: <button id="bk1" class="status-btn backup" onclick="toggleEstado('bk1')">Activo</button></p>
+        <p>Backup Semanal: <button id="bk2" class="status-btn running" onclick="toggleEstado('bk2')">Ejecutando</button></p> 
+        <p>Backup en Nube: <button id="bk3" class="status-btn stopped" onclick="toggleEstado('bk3')">Desactivado</button></p>
+    </div>
+</div>
+
+  <div class="card">
+    <h3>Animación de Estado del Servidor</h3>
+    <div class="info">
+        <p>Servidor Principal: <span class="status-btn running loading">En línea</span></p>
+        <p>Servidor de Backup: <span class="status-btn backup loading">Respaldo</span></p>
+        <p>Servidor Web: <span class="status-btn running">Operativo</span></p>
+        <p>Servidor DNS: <span class="status-btn stopped">Fuera de servicio</span></p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Responsable del Servidor</h3>
+    <div class="info">
+        <p>Administrador General: <b>dddddddddddddddd</b></p>
+        <p>Responsable de Red: <b>sssssssssssss</b></p>
+        <p>Soporte Técnico: <b>oooooooooooooloo</b></p>
+        <p>Seguridad y Backups: <b>ssssssssss</b></p>
+    </div>
+</div>
+</div>
+<footer>© 2025 Control Servidor Embebido - Empresa Tecnológica</footer>
+</body>
+</html>
